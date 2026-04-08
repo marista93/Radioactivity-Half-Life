@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Half-Life Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-title">Χρόνος Ημιζωής Ραδιενεργών Ισοτόπων</div>
+    <div class="app-shell">
+      <aside class="panel panel-controls">
+        <div class="panel-title">Controls</div>
+        <div class="control-group">
+          <label for="initialAtoms">Αρχικός Αριθμός Ατόμων</label>
+          <input
+            id="initialAtoms"
+            type="range"
+            min="100"
+            max="1000"
+            step="100"
+            value="500"
+          />
+          <div class="control-value control-value-start">
+            <span id="initialAtomsValue">N = 500</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="isotopeSelect">Ραδιενεργό ισότοπο</label>
+          <select id="isotopeSelect" class="control-select">
+            <option value="F-18" data-half-life="110 λεπτά">
+              Φθόριο-18 (F-18)
+            </option>
+            <option value="Tc-99m" data-half-life="6 ώρες">
+              Τεχνήτιο-99m (Tc-99m)
+            </option>
+            <option value="I-131" data-half-life="8 ημέρες">
+              Ιώδιο-131 (I-131)
+            </option>
+            <option value="C-14" data-half-life="5730 χρόνια">
+              Άνθρακας-14 (C-14)
+            </option>
+            <option value="U-235" data-half-life="704 εκατ. χρόνια">
+              Ουράνιο-235 (U-235)
+            </option>
+            <option value="U-238" data-half-life="4.47 δισ. χρόνια">
+              Ουράνιο-238 (U-238)
+            </option>
+          </select>
+          <div class="control-value control-value-start">
+            <span id="halfLifeLabel">Χρόνος Ημιζωής: 110 λεπτά</span>
+          </div>
+        </div>
+
+        <div class="button-stack" aria-label="Χειρισμός προσομοίωσης">
+          <div class="button-row button-row-main">
+            <button
+              type="button"
+              class="control-button control-button-primary"
+              id="playBtn"
+              aria-label="Play"
+            >
+              <span class="button-icon">▶</span>
+            </button>
+            <button
+              type="button"
+              class="control-button"
+              id="pauseBtn"
+              aria-label="Pause"
+            >
+              <span class="button-icon">⏸</span>
+            </button>
+            <button
+              type="button"
+              class="control-button"
+              id="stopBtn"
+              aria-label="Stop"
+            >
+              <span class="button-icon">⏹</span>
+            </button>
+          </div>
+          <div class="button-row button-row-step">
+            <button
+              type="button"
+              class="control-button"
+              id="backBtn"
+              aria-label="Back"
+            >
+              <span class="button-icon">⏮</span>
+            </button>
+            <button
+              type="button"
+              class="control-button"
+              id="nextBtn"
+              aria-label="Next"
+            >
+              <span class="button-icon">⏭</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="panel panel-chart">
+        <div class="panel-title">Γράφημα</div>
+        <section class="chart-surface" aria-label="Γραφική παράσταση μείωσης">
+          <svg
+            class="chart-svg"
+            id="decayChart"
+            viewBox="0 0 800 520"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <g id="chartGrid"></g>
+            <line
+              class="chart-axis-line"
+              x1="88"
+              y1="36"
+              x2="88"
+              y2="448"
+            ></line>
+            <line
+              class="chart-axis-line"
+              x1="88"
+              y1="448"
+              x2="748"
+              y2="448"
+            ></line>
+            <g id="chartTicks"></g>
+            <g id="discreteBars"></g>
+            <path id="decayArea" class="chart-area" d=""></path>
+            <path id="decayPath" class="chart-path" d=""></path>
+          </svg>
+          <div class="axis axis-y">N Αριθμός Ατόμων</div>
+          <div class="axis axis-x" id="timeAxisLabel">Χρόνος</div>
+          <div class="chart-tooltip" id="chartTooltip" hidden></div>
+          <div class="chart-meta">
+            <span id="timeDisplay">t = 0</span>
+            <span id="atomsDisplay">N(t) = 500</span>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel panel-atoms">
+        <div class="panel-title">Άτομα</div>
+        <div class="atoms-summary">
+          <div>
+            <span class="legend-dot live"></span>
+            <p id="liveLabel">Ραδιενεργά Άτομα Φθόριο-18</p>
+          </div>
+          <strong id="liveCount">96</strong>
+        </div>
+
+        <div class="atoms-summary">
+          <div>
+            <span class="legend-dot decayed"></span>
+            <p id="decayedLabel">Μεταστοιχειωμένα Άτομα Οξυγόνο-18</p>
+          </div>
+          <strong id="decayedCount">24</strong>
+        </div>
+
+        <div class="atoms-grid" id="atomsGrid" aria-label="Πλέγμα ατόμων"></div>
+      </section>
+    </div>
+    <footer class="page-footer">Copyright@ 2026 Maria Belitsou</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
