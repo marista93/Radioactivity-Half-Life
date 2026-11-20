@@ -2,6 +2,7 @@ const atomsGrid = document.getElementById("atomsGrid");
 const initialAtomsInput = document.getElementById("initialAtoms");
 const initialAtomsValue = document.getElementById("initialAtomsValue");
 const isotopeSelect = document.getElementById("isotopeSelect");
+const halfLifeButton = document.getElementById("halfLifeButton");
 const halfLifeLabel = document.getElementById("halfLifeLabel");
 const liveCount = document.getElementById("liveCount");
 const decayedCount = document.getElementById("decayedCount");
@@ -50,6 +51,13 @@ const isotopes = {
     axisUnit: "χρόνια",
     radioactiveLabel: "Ραδιενεργά Άτομα Άνθρακας-14",
     decayedLabel: "Μεταστοιχειωμένα Άτομα Άζωτο-14",
+  },
+  "N-16": {
+    halfLife: 7.13,
+    unit: "δευτερόλεπτα",
+    axisUnit: "δευτερόλεπτα",
+    radioactiveLabel: "Ραδιενεργά Άτομα Άζωτο-16",
+    decayedLabel: "Μεταστοιχειωμένα Άτομα Οξυγόνο-16",
   },
   "U-235": {
     halfLife: 704,
@@ -509,10 +517,27 @@ if (initialAtomsInput && initialAtomsValue) {
   });
 }
 
-if (isotopeSelect && halfLifeLabel) {
+function updateHalfLifeLabel() {
+  const isExpanded = halfLifeButton.getAttribute("aria-expanded") === "true";
+  const { halfLife, unit } = getSelectedIsotope();
+  halfLifeLabel.textContent = isExpanded
+    ? `Χρόνος ημιζωής: ${formatTimeValue(halfLife, unit)}`
+    : "";
+}
+
+if (halfLifeButton && halfLifeLabel) {
+  halfLifeButton.addEventListener("click", () => {
+    const isExpanded = halfLifeButton.getAttribute("aria-expanded") === "true";
+    halfLifeButton.setAttribute("aria-expanded", String(!isExpanded));
+    updateHalfLifeLabel();
+  });
+}
+
+if (isotopeSelect) {
   isotopeSelect.addEventListener("change", () => {
-    const selectedOption = isotopeSelect.options[isotopeSelect.selectedIndex];
-    halfLifeLabel.textContent = `Χρόνος Ημιζωής: ${selectedOption.dataset.halfLife || ""}`;
+    if (halfLifeButton && halfLifeLabel) {
+      updateHalfLifeLabel();
+    }
     resetSimulation();
   });
 }

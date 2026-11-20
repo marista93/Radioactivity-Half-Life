@@ -178,8 +178,39 @@ h2 {
   justify-content: flex-start;
 }
 
-#halfLifeLabel {
+.half-life-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
   font-size: 0.8rem;
+}
+
+.half-life-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.half-life-button:hover,
+.half-life-button[aria-expanded="true"] {
+  background: var(--accent-soft);
+}
+
+.half-life-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .button-stack {

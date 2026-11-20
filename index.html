@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="page-title">Χρόνος Ημιζωής Ραδιενεργών Ισοτόπων</div>
+    <div class="page-title">Χρόνος Ημιζωής Ραδιενεργών Στοιχείων</div>
     <div class="app-shell">
       <aside class="panel panel-controls">
         <div class="panel-title">Controls</div>
@@ -33,29 +33,28 @@
         </div>
 
         <div class="control-group">
-          <label for="isotopeSelect">Ραδιενεργό ισότοπο</label>
+          <label for="isotopeSelect">Ραδιενεργό στοιχείο</label>
           <select id="isotopeSelect" class="control-select">
-            <option value="F-18" data-half-life="110 λεπτά">
-              Φθόριο-18 (F-18)
-            </option>
-            <option value="Tc-99m" data-half-life="6 ώρες">
-              Τεχνήτιο-99m (Tc-99m)
-            </option>
-            <option value="I-131" data-half-life="8 ημέρες">
-              Ιώδιο-131 (I-131)
-            </option>
-            <option value="C-14" data-half-life="5730 χρόνια">
-              Άνθρακας-14 (C-14)
-            </option>
-            <option value="U-235" data-half-life="704 εκατ. χρόνια">
-              Ουράνιο-235 (U-235)
-            </option>
-            <option value="U-238" data-half-life="4.47 δισ. χρόνια">
-              Ουράνιο-238 (U-238)
-            </option>
+            <option value="F-18">Φθόριο-18 (F-18)</option>
+            <option value="Tc-99m">Τεχνήτιο-99m (Tc-99m)</option>
+            <option value="I-131">Ιώδιο-131 (I-131)</option>
+            <option value="C-14">Άνθρακας-14 (C-14)</option>
+            <option value="N-16">Άζωτο-16 (N-16)</option>
+            <option value="U-235">Ουράνιο-235 (U-235)</option>
+            <option value="U-238">Ουράνιο-238 (U-238)</option>
           </select>
-          <div class="control-value control-value-start">
-            <span id="halfLifeLabel">Χρόνος Ημιζωής: 110 λεπτά</span>
+          <div class="half-life-info">
+            <button
+              type="button"
+              class="half-life-button"
+              id="halfLifeButton"
+              aria-label="Πληροφορίες για τον χρόνο ημιζωής"
+              aria-expanded="false"
+              aria-controls="halfLifeLabel"
+            >
+              <span aria-hidden="true">ⓘ</span>
+            </button>
+            <span id="halfLifeLabel" aria-live="polite"></span>
           </div>
         </div>
 
