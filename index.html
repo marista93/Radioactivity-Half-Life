@@ -17,7 +17,7 @@
     <div class="app-shell">
       <aside class="panel panel-controls">
         <div class="control-group">
-          <label for="initialAtoms">Αρχικός Αριθμός Ατόμων</label>
+          <label for="initialAtoms">Αρχικός αριθμός πυρήνων</label>
           <input
             id="initialAtoms"
             type="range"
@@ -135,7 +135,7 @@
             <path id="decayArea" class="chart-area" d=""></path>
             <path id="decayPath" class="chart-path" d=""></path>
           </svg>
-          <div class="axis axis-y">N Αριθμός Ατόμων</div>
+          <div class="axis axis-y">N Αριθμός πυρήνων</div>
           <div class="axis axis-x" id="timeAxisLabel">Χρόνος</div>
           <div class="chart-tooltip" id="chartTooltip" hidden></div>
           <div class="chart-meta">
@@ -146,11 +146,11 @@
       </main>
 
       <section class="panel panel-atoms">
-        <div class="panel-title">Άτομα</div>
+        <div class="panel-title">Πυρήνες</div>
         <div class="atoms-summary">
           <div>
             <span class="legend-dot live"></span>
-            <p id="liveLabel">Ραδιενεργά Άτομα Φθόριο-18</p>
+            <p id="liveLabel">Ραδιενεργοί πυρήνες (Φθόριο-18)</p>
           </div>
           <strong id="liveCount">96</strong>
         </div>
@@ -158,12 +158,12 @@
         <div class="atoms-summary">
           <div>
             <span class="legend-dot decayed"></span>
-            <p id="decayedLabel">Μεταστοιχειωμένα Άτομα Οξυγόνο-18</p>
+            <p id="decayedLabel">Σταθερότεροι πυρήνες που απομένουν (Οξυγόνο-18)</p>
           </div>
           <strong id="decayedCount">24</strong>
         </div>
 
-        <div class="atoms-grid" id="atomsGrid" aria-label="Πλέγμα ατόμων"></div>
+        <div class="atoms-grid" id="atomsGrid" aria-label="Πλέγμα πυρήνων"></div>
       </section>
     </div>
     <footer class="page-footer">Copyright@ 2026 Maria Belitsou</footer>

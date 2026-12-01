@@ -28,50 +28,50 @@ const isotopes = {
     halfLife: 110,
     unit: "λεπτά",
     axisUnit: "λεπτά",
-    radioactiveLabel: "Ραδιενεργά Άτομα Φθόριο-18",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Οξυγόνο-18",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Φθόριο-18)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Οξυγόνο-18)",
   },
   "Tc-99m": {
     halfLife: 6,
     unit: "ώρες",
     axisUnit: "ώρες",
-    radioactiveLabel: "Ραδιενεργά Άτομα Τεχνήτιο-99m",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Τεχνήτιο-99",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Τεχνήτιο-99m)",
+    decayedLabel: "Σταθεροί πυρήνες που απομένουν (Τεχνήτιο-99)",
   },
   "I-131": {
     halfLife: 8,
     unit: "ημέρες",
     axisUnit: "ημέρες",
-    radioactiveLabel: "Ραδιενεργά Άτομα Ιώδιο-131",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Ξένο-131",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Ιώδιο-131)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Ξένο-131)",
   },
   "C-14": {
     halfLife: 5730,
     unit: "χρόνια",
     axisUnit: "χρόνια",
-    radioactiveLabel: "Ραδιενεργά Άτομα Άνθρακας-14",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Άζωτο-14",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Άνθρακας-14)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Άζωτο-14)",
   },
   "N-16": {
     halfLife: 7.13,
     unit: "δευτερόλεπτα",
     axisUnit: "δευτερόλεπτα",
-    radioactiveLabel: "Ραδιενεργά Άτομα Άζωτο-16",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Οξυγόνο-16",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Άζωτο-16)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Οξυγόνο-16)",
   },
   "U-235": {
     halfLife: 704,
     unit: "εκατ. χρόνια",
     axisUnit: "εκατ. χρόνια",
-    radioactiveLabel: "Ραδιενεργά Άτομα Ουράνιο-235",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Θόριο-231",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Ουράνιο-235)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Θόριο-231)",
   },
   "U-238": {
     halfLife: 4.47,
     unit: "δισ. χρόνια",
     axisUnit: "δισ. χρόνια",
-    radioactiveLabel: "Ραδιενεργά Άτομα Ουράνιο-238",
-    decayedLabel: "Μεταστοιχειωμένα Άτομα Θόριο-234",
+    radioactiveLabel: "Ραδιενεργοί πυρήνες (Ουράνιο-238)",
+    decayedLabel: "Σταθερότεροι πυρήνες που απομένουν (Θόριο-234)",
   },
 };
 
@@ -158,7 +158,7 @@ function showChartTooltip(event, time, atoms) {
 
   const { axisUnit } = getSelectedIsotope();
   chartTooltip.hidden = false;
-  chartTooltip.innerHTML = `Χρόνος: ${formatTimeValue(time, axisUnit)}<br>Άτομα: ${atoms}`;
+  chartTooltip.innerHTML = `Χρόνος: ${formatTimeValue(time, axisUnit)}<br>Πυρήνες: ${atoms}`;
   chartTooltip.style.left = `${event.offsetX + 16}px`;
   chartTooltip.style.top = `${event.offsetY - 16}px`;
 }
